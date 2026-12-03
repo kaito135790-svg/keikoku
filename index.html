@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>警告ポイント</title>
+<!-- Googleへの接続を先に始めておく（読み込みを速くする） -->
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://ssl.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://n-script.googleusercontent.com">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,26 +19,34 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#c8383a">
 <style>
-html,body{margin:0;height:100%;background:#141518;font-family:sans-serif}
-iframe{border:0;display:block;width:100%;height:100%}
-.msg{padding:24px;line-height:1.7;color:#eee}
+html,body{margin:0;height:100%;background:#141518;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;color:#ececef;overflow:hidden}
+iframe{border:0;display:block;width:100%;height:100%;position:fixed;inset:0}
+/* アプリが出るまでの仮の画面（本物と同じ見た目） */
+#sp{position:fixed;inset:0;z-index:2;background:#141518;transition:opacity .25s}
+#sp.off{opacity:0;pointer-events:none}
+#sp .hd{background:#c8383a;padding:calc(12px + env(safe-area-inset-top)) 14px 12px}
+#sp h1{margin:0;font-size:21px;color:#fff}
+#sp .sub{font-size:12.5px;color:#fff;opacity:.9;margin-top:3px}
+#sp .pipe{display:flex;gap:4px;margin-top:12px}
+#sp .pipe i{flex:1;height:44px;border-radius:10px;background:#0003}
+#sp .bd{padding:14px 12px;max-width:640px;margin:0 auto}
+#sp .tb{height:40px;border-radius:999px;background:#1e1f24;margin-bottom:12px}
+#sp .cd{height:74px;border-radius:14px;background:#1e1f24;border:1px solid #2f3037;margin-bottom:10px;animation:pl 1.2s ease-in-out infinite}
+@keyframes pl{50%{opacity:.55}}
 </style>
 </head>
 <body>
+<div id="sp"><div class="hd"><h1>警告ポイント</h1><div class="sub">読み込み中…</div><div class="pipe"><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="bd"><div class="tb"></div><div class="cd"></div><div class="cd"></div><div class="cd"></div><div class="cd"></div></div></div>
+<!-- アプリのURLを変えるときは、下の src="…" の中を書き換えます -->
+<iframe id="app" title="警告ポイント" allow="clipboard-write" src="https://script.google.com/macros/s/AKfycbxfL8TI4uDRuLNbWNdoLFNzoQoesHT8Jfn14gkoDRdEH14cKc5ZYEpskWVlP9QCwT0/exec"></iframe>
 <script>
-/* ↓↓↓ ここの " " の中に、Apps Script のウェブアプリのURLを貼り付けてください ↓↓↓ */
-const APP_URL = "https://script.google.com/macros/s/AKfycbxfL8TI4uDRuLNbWNdoLFNzoQoesHT8Jfn14gkoDRdEH14cKc5ZYEpskWVlP9QCwT0/exec";
-/* ↑↑↑ ここだけ書き換えます ↑↑↑ */
-
-if (APP_URL.indexOf("https://script.google.com/") === 0) {
-  const f = document.createElement("iframe");
-  f.src = APP_URL;
-  f.title = "警告ポイント";
-  f.allow = "clipboard-write";
-  document.body.appendChild(f);
-} else {
-  document.body.innerHTML = '<p class="msg">警告ポイントアプリのURLがまだ設定されていません。</p>';
-}
+(function(){
+  var sp = document.getElementById('sp'), f = document.getElementById('app');
+  function hide(){ if (!sp.parentNode) return; sp.classList.add('off'); setTimeout(function(){ if (sp.parentNode) sp.parentNode.removeChild(sp); }, 300); }
+  f.addEventListener('load', function(){ setTimeout(hide, 350); });
+  setTimeout(hide, 12000);
+})();
 </script>
 </body>
 </html>
